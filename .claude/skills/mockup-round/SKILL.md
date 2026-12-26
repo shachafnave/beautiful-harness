@@ -24,6 +24,8 @@ Pick a round name and save the work as `mockups/<round-name>/<screen>.html`.
 - Self-contained: inline CSS, no build step, opens by double-clicking.
 - Realistic data from the project's seed or fixtures, never lorem ipsum.
 - The app's real design tokens, read from its stylesheet, not invented ones.
+- When the project lacks a pattern, look at **Component sources** in
+  `docs/design-guidelines.md` for references, then restyle to the tokens.
 - One file per screen; show each role's view when a surface differs by role.
 - Run the required design skills from `AGENTS.md` (Required design skills)
   before drawing, each invoked with the specific screen and question, never
