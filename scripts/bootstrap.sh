@@ -100,6 +100,10 @@ files="
 docs/error-log.md
 docs/design-guidelines.md
 docs/mcp.md
+docs/SECURITY.md
+docs/PRODUCT.md
+docs/routines.md
+docs/hard-prompts.md
 mockups/README.md
 "
 

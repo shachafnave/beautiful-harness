@@ -81,6 +81,26 @@ guard against recurrence. Search it before debugging; a logged error has its fix
 already written down. Log the error even when the fix turns out to be trivial or
 self-inflicted. Use the `log-error` skill.
 
+### Decision criteria live in the repo
+
+Before a judgment call, read the file that holds the team's criteria instead of
+assuming them:
+
+| Call | File |
+| --- | --- |
+| Security: dependencies, network calls, auth, data exports, permissions | [`docs/SECURITY.md`](./docs/SECURITY.md) |
+| Product: what to build, what to leave out, which behavior to pick | [`docs/PRODUCT.md`](./docs/PRODUCT.md) |
+| Design: screens, components, copy | [`docs/design-guidelines.md`](./docs/design-guidelines.md) |
+
+A risk marked accepted in `docs/SECURITY.md` is not a reason to block a design,
+and it never loosens a deny rule or a hook. When the call is not covered, ask,
+then record the answer in the file in the same session.
+
+Recurring maintenance briefs live in [`docs/routines.md`](./docs/routines.md);
+a routine opens a pull request and never merges. Assignments that were too hard
+for the current model go in [`docs/hard-prompts.md`](./docs/hard-prompts.md)
+with their success check, to rerun when a newer model lands.
+
 ### Mockup before build for any new or changed UI surface
 
 New screens, new components, and visible redesigns go through, in order:

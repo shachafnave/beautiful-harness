@@ -20,7 +20,7 @@ Last regenerated: <<DATE>>.
 ├── THIRD_PARTY_LICENSES.md  MIT notice for the vendored skills
 ├── .claude/               settings, hooks, skills, agents
 ├── .github/               pull request template
-├── docs/                  this map, the error log, design guidelines, MCP notes
+├── docs/                  this map, the error log, decision criteria, routines, MCP notes
 └── mockups/               approved HTML mockups, one folder per design round
 ```
 
@@ -69,6 +69,10 @@ Last regenerated: <<DATE>>.
 | `docs/error-log.md` | Every error hit, with cause, resolution, and prevention. Search it first. |
 | `docs/design-guidelines.md` | Thirty-one rules against generated-looking visual and copy patterns. Mockups are checked against it. |
 | `docs/mcp.md` | How MCP servers are wired into the project and how to add one safely. |
+| `docs/SECURITY.md` | Threat model: assets, actors, risks in scope and accepted, trust boundaries, hard lines and where each is enforced. Read before security judgment calls. |
+| `docs/PRODUCT.md` | Product principles: users, problem, trade-offs, non-goals, measurable targets. Read before product judgment calls. |
+| `docs/routines.md` | Outcome briefs for recurring maintenance routines. Each opens a pull request and never merges. |
+| `docs/hard-prompts.md` | Assignments too hard for the current model, with their success check, to rerun on newer models. |
 | `docs/screenshots/` | Before and after screenshots of front-end changes, one folder per feature. Created by the first UI change. |
 
 ## mockups/
