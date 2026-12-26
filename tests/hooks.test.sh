@@ -291,12 +291,12 @@ case "$session_out" in
 esac
 session_out=$(CLAUDE_PROJECT_DIR="$root" "$hooks/session-start.sh" 2>&1)
 case "$session_out" in
-  *"NO DONE CLAIM WITHOUT FRESH EVIDENCE"*"The build passes, so it works"*) expect "session-start prints methods and red flags from the shipped AGENTS.md" 0 0 ;;
-  *) expect "session-start prints methods and red flags from the shipped AGENTS.md" 0 1 ;;
+  *"Write a plan before a change"*"run the \`verify\` skill"*) expect "session-start prints the working methods from the shipped AGENTS.md" 0 0 ;;
+  *) expect "session-start prints the working methods from the shipped AGENTS.md" 0 1 ;;
 esac
 case "$session_out" in
-  *"Keep the codebase map current"*) expect "session-start stops before the codebase map section of the shipped AGENTS.md" 0 1 ;;
-  *) expect "session-start stops before the codebase map section of the shipped AGENTS.md" 0 0 ;;
+  *"## Enforced elsewhere"*) expect "session-start stops before the next section of the shipped AGENTS.md" 0 1 ;;
+  *) expect "session-start stops before the next section of the shipped AGENTS.md" 0 0 ;;
 esac
 fallback_proj="$tmp/fallback"
 mkdir -p "$fallback_proj"
@@ -305,6 +305,39 @@ case "$session_out" in
   *"Working methods are in AGENTS.md"*) expect "session-start falls back to a pointer without AGENTS.md" 0 0 ;;
   *) expect "session-start falls back to a pointer without AGENTS.md" 0 1 ;;
 esac
+
+checks_proj="$tmp/checks"
+mkrepo "$checks_proj"
+mkdir -p "$checks_proj/scripts"
+stop_json="{\"cwd\":\"$checks_proj\",\"session_id\":\"checks\"}"
+expect "run-checks allows stopping without scripts/check.sh" 0 "$(run run-checks.sh "$stop_json")"
+printf 'exit 0\n' > "$checks_proj/scripts/check.sh"
+expect "run-checks allows stopping when checks pass" 0 "$(run run-checks.sh "$stop_json")"
+printf 'echo broken test\nexit 1\n' > "$checks_proj/scripts/check.sh"
+expect "run-checks sends Claude back when checks fail" 2 "$(run run-checks.sh "$stop_json")"
+again_json="{\"cwd\":\"$checks_proj\",\"session_id\":\"checks\",\"stop_hook_active\":true}"
+expect "run-checks sends Claude back on the second failure" 2 "$(run run-checks.sh "$again_json")"
+expect "run-checks lets the turn end after three failures" 0 "$(run run-checks.sh "$again_json")"
+expect "run-checks starts counting again after giving up" 2 "$(run run-checks.sh "$again_json")"
+expect "run-checks counts again in a new turn" 2 "$(run run-checks.sh "$stop_json")"
+expect "run-checks gives a new turn its full tries" 2 "$(run run-checks.sh "$again_json")"
+checks_err=$(printf '%s' "$stop_json" | "$hooks/run-checks.sh" 2>&1 >/dev/null)
+case "$checks_err" in
+  *"broken test"*) expect "run-checks shows the failing output to Claude" 0 0 ;;
+  *) expect "run-checks shows the failing output to Claude" 0 1 ;;
+esac
+
+na_proj="$tmp/na"
+mkdir -p "$na_proj/scripts"
+cp "$root/scripts/check.sh" "$na_proj/scripts/check.sh"
+printf '| Purpose | Command |\n| --- | --- |\n| Lint | `n/a` |\n| Build | `<<BUILD_COMMAND>>` |\n| Test | `true` |\n' > "$na_proj/AGENTS.md"
+na_out=$(bash "$na_proj/scripts/check.sh" 2>&1); na_code=$?
+case "$na_out" in
+  *"== true"*) expect "check.sh runs filled commands and skips n/a and placeholders" 0 "$na_code" ;;
+  *) expect "check.sh runs filled commands and skips n/a and placeholders" 0 1 ;;
+esac
+printf '| Test | `false` |\n' > "$na_proj/AGENTS.md"
+expect "check.sh fails when a command fails" 1 "$(bash "$na_proj/scripts/check.sh" >/dev/null 2>&1; echo $?)"
 
 echo
 echo "${pass} passed, ${fail} failed"

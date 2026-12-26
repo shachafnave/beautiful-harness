@@ -91,12 +91,17 @@ files="
 .claude/hooks/protect-main.sh
 .claude/hooks/definition-of-done.sh
 .claude/hooks/session-start.sh
+.claude/hooks/run-checks.sh
 .claude/skills/deploy/SKILL.md
 .claude/skills/mockup-round/SKILL.md
 .claude/skills/log-error/SKILL.md
 .claude/skills/fresh-review/SKILL.md
+.claude/skills/verify/SKILL.md
 .claude/agents/adversarial-reviewer.md
 .github/pull_request_template.md
+.github/CODEOWNERS
+REVIEW.md
+scripts/check.sh
 docs/error-log.md
 docs/design-guidelines.md
 docs/mcp.md
@@ -108,6 +113,10 @@ for rel in $files; do
 done
 
 copy_file .claude/settings.json 1
+if [ "$settings_skipped" -eq 0 ] && command -v jq >/dev/null 2>&1; then
+  protected_settings="$target/.claude/settings.json"
+  jq '.permissions.deny += ["Edit(/.claude/hooks/**)", "Edit(/.claude/settings*.json)", "Edit(/scripts/check.sh)"]' "$protected_settings" > "$protected_settings.tmp" && mv "$protected_settings.tmp" "$protected_settings"
+fi
 copy_file .mcp.json 1
 
 for name in $vendored_skills; do
@@ -144,7 +153,7 @@ else
   copied=$((copied + 1))
 fi
 
-chmod +x "$target"/.claude/hooks/*.sh
+chmod +x "$target"/.claude/hooks/*.sh "$target"/scripts/check.sh
 
 gitignore="$target/.gitignore"
 touch "$gitignore"
@@ -170,6 +179,12 @@ if [ "$settings_skipped" -eq 1 ]; then
   echo
   echo "WARNING: .claude/settings.json already existed, so the hooks are copied but NOT active."
   echo "Merge the permissions and hooks blocks from $src/.claude/settings.json into it by hand."
+fi
+
+if [ -e "$src/scripts/check.sh" ] && ! cmp -s "$src/scripts/check.sh" "$target/scripts/check.sh"; then
+  echo
+  echo "WARNING: scripts/check.sh already existed and was kept. The Stop hook and CI run it on every turn,"
+  echo "so make sure it only runs checks (lint, build, tests) and exits non-zero on failure."
 fi
 
 if [ "$agents_skipped" -eq 1 ]; then
@@ -198,7 +213,7 @@ fi
 
 echo
 echo "Placeholders left to fill in:"
-(cd "$target" && grep -rnE '<<[A-Z_]+>>' AGENTS.md docs 2>/dev/null) || echo "  none"
+(cd "$target" && grep -rnE '<<[A-Z_]+>>' AGENTS.md REVIEW.md docs .github/CODEOWNERS 2>/dev/null) || echo "  none"
 
 if [ "$skipped" -gt 0 ]; then
   echo
