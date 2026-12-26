@@ -63,7 +63,11 @@ command built at runtime or a shell redirect can slip past a hook.
 | --- | --- |
 | No force pushes | `Bash(git push --force *)` and `Bash(git push -f *)` deny rules, `.claude/hooks/protect-main.sh` |
 | No commits on, or direct pushes to, a protected branch | `.claude/hooks/protect-main.sh`, which protects `main` and `master` unless `HARNESS_PROTECTED_BRANCHES` names others. Set it if `<<DEFAULT_BRANCH>>` is neither. |
-| No reading `.env` files with the Read tool | `Read(**/.env)` and `Read(**/.env.*)` deny rules. `cat .env` is not covered. |
+| No reading `.env` files with the Read tool | `Read` deny rules for `.env` and `.env.*` at any depth. `cat .env` is not covered. |
+| No destructive git commands | Deny rules for `git * --hard`, `git checkout --`, `git stash drop`, `git restore`, and `git clean -f` |
+| No merging pull requests from a session | Deny rules for `gh pr merge` and the pull request merge API |
+| No editing the hooks, settings, or `scripts/check.sh` in a project | `Edit` deny rules that `scripts/bootstrap.sh` adds to a project's settings |
+| No finishing a turn with failing checks | `.claude/hooks/run-checks.sh` Stop hook, which runs `scripts/check.sh` (up to three tries per turn) |
 | <<HARD_LINE>> | <<ENFORCED_BY>> |
 
 These are rules only. Nothing in the harness stops a breach, so they rely on
@@ -71,7 +75,7 @@ the agent and on branch protection set up on the remote.
 
 | Line | Held by |
 | --- | --- |
-| No merge without a fresh-context review | `AGENTS.md` code rules; branch protection with required reviews, if turned on |
+| No merge without a fresh-context review | `AGENTS.md` working methods and `REVIEW.md`; branch protection with required reviews, if turned on |
 | <<RULE_ONLY_LINE>> | <<HELD_BY>> |
 
 ## When a risk is not listed

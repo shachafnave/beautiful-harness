@@ -19,7 +19,9 @@ Last regenerated: <<DATE>>.
 ├── skills-lock.json       records the vendored third-party skills and hashes
 ├── THIRD_PARTY_LICENSES.md  MIT notice for the vendored skills
 ├── .claude/               settings, hooks, skills, agents
-├── .github/               pull request template
+├── REVIEW.md              instructions for code reviewers
+├── .github/               pull request template, CODEOWNERS
+├── scripts/check.sh       every check in one command
 ├── docs/                  map, error log, design guidelines, threat model, product principles, routines, hard prompts, MCP notes
 └── mockups/               approved HTML mockups, one folder per design round
 ```
@@ -33,6 +35,8 @@ Last regenerated: <<DATE>>.
 | `.mcp.json` | Project-scope MCP server definitions. Empty until a server is added; see `docs/mcp.md`. |
 | `skills-lock.json` | Records each vendored third-party skill's source, license, and sha256 of its folder. The template repository verifies it; the check script is not copied into projects. |
 | `THIRD_PARTY_LICENSES.md` | MIT notice for the vendored skills. |
+| `REVIEW.md` | Instructions for code reviewers (Claude Code Review, `/code-review`, `fresh-review`): what counts as Important, evidence rules, a cap of five nits. |
+| `scripts/check.sh` | Single entry point for every check. Runs the Lint, Build, and Test commands from the AGENTS.md Commands table, skipping `n/a` and unfilled rows (plus the template self-check in the template repo). Used by the Stop hook and CI. |
 
 ## .claude/
 
@@ -42,11 +46,13 @@ Last regenerated: <<DATE>>.
 | `.claude/hooks/no-em-dash.sh` | PreToolUse hook. Blocks em dashes in written files, commit messages, and PR bodies. |
 | `.claude/hooks/protect-main.sh` | PreToolUse hook. Blocks force pushes, direct pushes to the default branch, and commits on it. |
 | `.claude/hooks/definition-of-done.sh` | Stop hook. Blocks finishing while an added or renamed file has no row here, or a deleted file keeps one. |
-| `.claude/hooks/session-start.sh` | SessionStart hook. Prints the working methods and red flags from `AGENTS.md`, then the newest error log entries. Runs on startup, resume, clear, and compact. |
+| `.claude/hooks/session-start.sh` | SessionStart hook. Prints the working methods from `AGENTS.md`, then the newest error log entries. Runs on startup, resume, clear, and compact. |
+| `.claude/hooks/run-checks.sh` | Stop hook. Runs `scripts/check.sh`; on failure exits 2 so Claude fixes it, and lets the turn end after three failed tries. |
 | `.claude/skills/deploy/SKILL.md` | `/deploy`: verify, migration gate, fresh review, PR, squash-merge, report, reset the branch. |
 | `.claude/skills/mockup-round/SKILL.md` | Interview, mockup, guideline check, approval gate, plan, build for UI work. |
 | `.claude/skills/log-error/SKILL.md` | Search the error log, then add an entry in the fixed format. |
 | `.claude/skills/fresh-review/SKILL.md` | Dispatch the adversarial reviewer on a diff with no author context. |
+| `.claude/skills/verify/SKILL.md` | Prove a change works in a running instance: clean start, exercise the change, one failing case, show the evidence. |
 | `.claude/skills/apple-design/` | Vendored third-party skill: Apple-style typography, motion, and interaction principles. Required in the mockup step. |
 | `.claude/skills/emil-design-eng/` | Vendored third-party skill: interaction polish and the details that make components feel right. Required in the mockup step. |
 | `.claude/skills/animate/` | Vendored third-party skill: building an animation from the decision to animate through the curve. Required when a mockup shows motion. |
@@ -60,6 +66,7 @@ Last regenerated: <<DATE>>.
 | File | Purpose |
 | --- | --- |
 | `.github/pull_request_template.md` | PR body: change, verification, review outcome, known gaps. |
+| `.github/CODEOWNERS` | Requires an owner's review for changes to CI, Claude settings and hooks, `scripts/check.sh`, `REVIEW.md`, and `AGENTS.md`. |
 
 ## docs/
 
@@ -91,7 +98,7 @@ copied into a project by `scripts/bootstrap.sh`.
 | `README.md` | What the template is, how to adopt it, what each piece does. |
 | `LICENSE` | MIT license. |
 | `.gitignore` | Ignored paths, including `brag-output/` from the optional `brag-slim` skill. |
-| `.github/workflows/check.yml` | CI: runs the template self-check and the hook tests. |
+| `.github/workflows/check.yml` | CI: runs `scripts/check.sh` on every PR and push to main. |
 | `scripts/bootstrap.sh` | Copies the harness into a target project without overwriting existing files. |
 | `scripts/check-skills.sh` | Verifies each `skills-lock.json` entry (folder, frontmatter name, license, sha256). `--hash <dir>` prints a folder hash for updating the lockfile. |
 | `scripts/check-template.sh` | Self-check: JSON validity, symlink, skill and agent frontmatter, hook modes, vendored skill hashes and the required-skills table, forbidden characters, leftover project names. |
