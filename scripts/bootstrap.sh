@@ -105,6 +105,10 @@ scripts/check.sh
 docs/error-log.md
 docs/design-guidelines.md
 docs/mcp.md
+docs/threat-model.md
+docs/PRODUCT.md
+docs/routines.md
+docs/hard-prompts.md
 mockups/README.md
 "
 

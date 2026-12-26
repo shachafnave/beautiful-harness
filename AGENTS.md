@@ -75,6 +75,27 @@ commands, so keep it true. Write `n/a` for a step the project does not have.
 - Search [`docs/error-log.md`](./docs/error-log.md) before debugging, and log
   every error you hit with the `log-error` skill.
 
+## Decision criteria
+
+Read the file that holds the team's criteria before a judgment call, because
+without it an agent guesses at risks and priorities and either blocks
+reasonable designs or waves through real problems.
+
+| Call | File |
+| --- | --- |
+| Security: dependencies, network calls, auth, data exports, permissions | [`docs/threat-model.md`](./docs/threat-model.md) |
+| Product: what to build, what to leave out, which behavior to pick | [`docs/PRODUCT.md`](./docs/PRODUCT.md) |
+| Design: screens, components, copy | [`docs/design-guidelines.md`](./docs/design-guidelines.md) |
+
+A risk marked accepted in `docs/threat-model.md` is not a reason to block a
+design, and it never loosens a deny rule or a hook. When a call is not covered,
+ask, then record the answer in the file in the same session.
+
+Recurring maintenance briefs live in [`docs/routines.md`](./docs/routines.md);
+a routine opens a pull request and never merges. Assignments that were too hard
+for the current model go in [`docs/hard-prompts.md`](./docs/hard-prompts.md)
+with their success check, to rerun when a newer model lands.
+
 ## UI work
 
 New screens, components, and visible redesigns go through the `mockup-round`

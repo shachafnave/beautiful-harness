@@ -145,6 +145,7 @@ git -C "$fresh" init -q -b main
 printf 'node_modules' > "$fresh/.gitignore"
 if bash scripts/bootstrap.sh "$fresh" >/dev/null 2>&1; then ok "bootstrap into a fresh repo"; else fail "bootstrap into a fresh repo"; fi
 if [ -L "$fresh/CLAUDE.md" ] && [ -x "$fresh/.claude/hooks/no-em-dash.sh" ] && [ -f "$fresh/docs/codebase-map.md" ]; then ok "bootstrap output layout"; else fail "bootstrap output layout"; fi
+if [ -f "$fresh/docs/threat-model.md" ] && [ -f "$fresh/docs/PRODUCT.md" ] && [ -f "$fresh/docs/routines.md" ] && [ -f "$fresh/docs/hard-prompts.md" ]; then ok "bootstrap copies the decision criteria and routine docs"; else fail "bootstrap did not copy the decision criteria and routine docs"; fi
 if [ -f "$fresh/.claude/skills/animate/RECIPES.md" ] && [ -f "$fresh/skills-lock.json" ] && [ -f "$fresh/THIRD_PARTY_LICENSES.md" ]; then ok "bootstrap copies vendored skills, lockfile and notice"; else fail "bootstrap did not copy vendored skills, lockfile or notice"; fi
 if bash scripts/check-skills.sh "$fresh" >/dev/null 2>&1; then ok "bootstrapped skills match the lockfile (path with a space)"; else fail "bootstrapped skills do not match the lockfile"; fi
 if grep -q "Template repo only" "$fresh/docs/codebase-map.md"; then fail "bootstrap left the template-only map section"; else ok "bootstrap stripped the template-only map section"; fi
