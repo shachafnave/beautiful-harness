@@ -8,7 +8,7 @@
 
 | File | Change |
 | --- | --- |
-| `docs/SECURITY.md` | New. Threat model template: assets, actors, risks in scope, risks accepted, trust boundaries, hard lines and where each is enforced. |
+| `docs/threat-model.md` | New. Threat model template: assets, actors, risks in scope, risks accepted, trust boundaries, hard lines split into what the harness enforces and what is a rule only. |
 | `docs/PRODUCT.md` | New. Product principles template: users, problem, principles as trade-offs, non-goals, measurable targets. |
 | `docs/routines.md` | New. Recurring maintenance briefs, each with outcome, evidence, scope, cadence, and the check that proves it done. Routines open a PR and never merge. |
 | `docs/hard-prompts.md` | New. Assignments that failed on the current model, with the date and model, to rerun when a newer one lands. |
@@ -22,8 +22,9 @@ No helpers, no schema changes, no hook changes.
 
 ## Design decisions
 
+- The threat model is `docs/threat-model.md`, not `docs/SECURITY.md`: GitHub shows a `SECURITY.md` in `docs/` as the repository's vulnerability-reporting policy, which a placeholder threat model is not.
 - No `docs/DESIGN.md`. `docs/design-guidelines.md` already holds the design rules, and a second file would split them.
-- `docs/SECURITY.md` lists the hard lines the harness already enforces (deny rules, `protect-main.sh`) so the agent stops re-deriving them, and states that the file adds no permission: a risk marked accepted never loosens a deny rule or a hook.
+- `docs/threat-model.md` lists the hard lines the harness already enforces (deny rules, `protect-main.sh`) so the agent stops re-deriving them, and states that the file adds no permission: a risk marked accepted never loosens a deny rule or a hook.
 - Routines are written as outcome briefs, not step lists. Scheduling them happens outside the repo.
 
 ## Verification

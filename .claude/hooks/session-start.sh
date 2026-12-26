@@ -13,7 +13,7 @@ if [ -n "$methods" ]; then
   echo
   printf '%s\n' "$methods"
   echo
-  echo "The rest of AGENTS.md (code rules, codebase map, error log, mockups) still applies. Read it before starting."
+  echo "The rest of AGENTS.md (code rules, codebase map, error log, decision criteria, mockups) still applies. Read it before starting."
 else
   echo "Working methods are in AGENTS.md. Read them before starting."
 fi

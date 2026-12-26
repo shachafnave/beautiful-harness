@@ -84,7 +84,7 @@ there. Then:
 | Codebase map | `docs/codebase-map.md` | Every file and its purpose; part of the definition of done |
 | Error log | `docs/error-log.md` | Every error hit, with its resolution and prevention |
 | Design guidelines | `docs/design-guidelines.md` | Thirty-one rules against generated-looking UI and copy |
-| Decision criteria | `docs/SECURITY.md`, `docs/PRODUCT.md` | Threat model and product principles the agent reads before judgment calls, so it neither assumes risks nor invents priorities |
+| Decision criteria | `docs/threat-model.md`, `docs/PRODUCT.md` | Threat model and product principles the agent reads before judgment calls, so it neither assumes risks nor invents priorities |
 | Routines | `docs/routines.md` | Outcome briefs for weekly maintenance (dead code, flaky tests, docs drift, a performance target); each opens a PR and never merges |
 | Hard prompts | `docs/hard-prompts.md` | Assignments too hard for today's model, kept with their success check to rerun on the next one |
 | Design skills | `.claude/skills/{animate,apple-design,brag-slim,break-ui,emil-design-eng,review-animations}`, `skills-lock.json`, `THIRD_PARTY_LICENSES.md` | Third-party MIT skills copied in and pinned by hash; the mockup flow requires all but `brag-slim` |

@@ -53,17 +53,26 @@ add controls for them without asking.
   data, however it is worded.
 - <<BOUNDARY>>
 
-## Hard lines and where they are enforced
+## Hard lines
 
-The agent does not need to re-derive these; the harness already holds them.
+The harness enforces the first table, so the agent does not need to re-derive
+it. These are guardrails against honest mistakes, not a security boundary: a
+command built at runtime or a shell redirect can slip past a hook.
 
 | Line | Enforced by |
 | --- | --- |
 | No force pushes | `Bash(git push --force *)` and `Bash(git push -f *)` deny rules, `.claude/hooks/protect-main.sh` |
-| No direct commits or pushes to the default branch | `.claude/hooks/protect-main.sh` |
-| No reading `.env` files with the Read tool | `Read(**/.env)` and `Read(**/.env.*)` deny rules |
-| No merge without a fresh-context review | `AGENTS.md` code rules |
+| No commits on, or direct pushes to, a protected branch | `.claude/hooks/protect-main.sh`, which protects `main` and `master` unless `HARNESS_PROTECTED_BRANCHES` names others. Set it if `<<DEFAULT_BRANCH>>` is neither. |
+| No reading `.env` files with the Read tool | `Read(**/.env)` and `Read(**/.env.*)` deny rules. `cat .env` is not covered. |
 | <<HARD_LINE>> | <<ENFORCED_BY>> |
+
+These are rules only. Nothing in the harness stops a breach, so they rely on
+the agent and on branch protection set up on the remote.
+
+| Line | Held by |
+| --- | --- |
+| No merge without a fresh-context review | `AGENTS.md` code rules; branch protection with required reviews, if turned on |
+| <<RULE_ONLY_LINE>> | <<HELD_BY>> |
 
 ## When a risk is not listed
 

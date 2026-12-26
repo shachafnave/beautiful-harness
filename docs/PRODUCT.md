@@ -5,7 +5,7 @@ thing against another. Agents read it before a product judgment call: what to
 build first, what to leave out, which of two reasonable behaviors to pick.
 Design rules for screens and copy live in
 [`design-guidelines.md`](./design-guidelines.md); security trade-offs live in
-[`SECURITY.md`](./SECURITY.md).
+[`threat-model.md`](./threat-model.md).
 
 ## Who it is for
 

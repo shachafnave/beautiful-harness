@@ -88,11 +88,11 @@ assuming them:
 
 | Call | File |
 | --- | --- |
-| Security: dependencies, network calls, auth, data exports, permissions | [`docs/SECURITY.md`](./docs/SECURITY.md) |
+| Security: dependencies, network calls, auth, data exports, permissions | [`docs/threat-model.md`](./docs/threat-model.md) |
 | Product: what to build, what to leave out, which behavior to pick | [`docs/PRODUCT.md`](./docs/PRODUCT.md) |
 | Design: screens, components, copy | [`docs/design-guidelines.md`](./docs/design-guidelines.md) |
 
-A risk marked accepted in `docs/SECURITY.md` is not a reason to block a design,
+A risk marked accepted in `docs/threat-model.md` is not a reason to block a design,
 and it never loosens a deny rule or a hook. When the call is not covered, ask,
 then record the answer in the file in the same session.
 
