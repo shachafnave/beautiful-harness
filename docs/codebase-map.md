@@ -53,6 +53,11 @@ Last regenerated: <<DATE>>.
 | `.claude/skills/log-error/SKILL.md` | Search the error log, then add an entry in the fixed format. |
 | `.claude/skills/fresh-review/SKILL.md` | Dispatch the adversarial reviewer on a diff with no author context. |
 | `.claude/skills/verify/SKILL.md` | Prove a change works in a running instance: clean start, exercise the change, one failing case, show the evidence. |
+| `.claude/skills/caching/SKILL.md` | Scaling skill: add or fix a shared cache (Redis cache-aside with stampede protection, Fabric Warehouse result set caching), gated on hit rate and a stated staleness budget. |
+| `.claude/skills/background-jobs/SKILL.md` | Scaling skill: move slow or rate-limited work into a queue (Postgres `SKIP LOCKED` job table with leases and crash recovery), with idempotent side effects and error classes. |
+| `.claude/skills/database-indexes/SKILL.md` | Scaling skill: fix slow queries from the query plan, with index design for Postgres and SQL Server and `CLUSTER BY` for Fabric Warehouse. |
+| `.claude/skills/load-testing/SKILL.md` | Scaling skill: turn expected traffic into a target, run a Locust step and spike test after a safety gate, and name the first bottleneck. |
+| `.claude/skills/horizontal-scaling/SKILL.md` | Scaling skill: decide whether more instances help, remove local state, budget database connections, health checks, shutdown order, and autoscaling limits. |
 | `.claude/skills/apple-design/` | Vendored third-party skill: Apple-style typography, motion, and interaction principles. Required in the mockup step. |
 | `.claude/skills/emil-design-eng/` | Vendored third-party skill: interaction polish and the details that make components feel right. Required in the mockup step. |
 | `.claude/skills/animate/` | Vendored third-party skill: building an animation from the decision to animate through the curve. Required when a mockup shows motion. |
