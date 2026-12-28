@@ -97,6 +97,11 @@ files="
 .claude/skills/log-error/SKILL.md
 .claude/skills/fresh-review/SKILL.md
 .claude/skills/verify/SKILL.md
+.claude/skills/caching/SKILL.md
+.claude/skills/background-jobs/SKILL.md
+.claude/skills/database-indexes/SKILL.md
+.claude/skills/load-testing/SKILL.md
+.claude/skills/horizontal-scaling/SKILL.md
 .claude/agents/adversarial-reviewer.md
 .github/pull_request_template.md
 .github/CODEOWNERS

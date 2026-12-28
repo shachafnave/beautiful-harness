@@ -80,6 +80,7 @@ there. Then:
 | `/mockup-round` | `.claude/skills/mockup-round` | Interview, mockup, guideline check, approval gate, plan, build |
 | `/log-error` | `.claude/skills/log-error` | Search the log first, then record symptom, cause, fix, prevention |
 | `/fresh-review` | `.claude/skills/fresh-review` | Dispatches the reviewer with the diff only |
+| Scaling skills | `.claude/skills/{caching,background-jobs,database-indexes,load-testing,horizontal-scaling}` | Gated playbooks for the usual order of scaling work: cache hot reads, queue heavy work, fix slow queries, load test to find the real limit, then add instances. Each ends with a pass or fail checklist and a fixed report |
 | Reviewer agent | `.claude/agents/adversarial-reviewer.md` | Read-only; every objection must quote the exact line |
 | Codebase map | `docs/codebase-map.md` | Every file and its purpose; part of the definition of done |
 | Error log | `docs/error-log.md` | Every error hit, with its resolution and prevention |
