@@ -79,7 +79,7 @@ Last regenerated: <<DATE>>.
 | --- | --- |
 | `docs/codebase-map.md` | This file. |
 | `docs/error-log.md` | Every error hit, with cause, resolution, and prevention. Search it first. |
-| `docs/design-guidelines.md` | Thirty-one rules against generated-looking visual and copy patterns. Mockups are checked against it. |
+| `docs/design-guidelines.md` | Thirty-one rules against generated-looking visual and copy patterns, plus a list of component sources and how to use them. Mockups are checked against it. |
 | `docs/mcp.md` | How MCP servers are wired into the project and how to add one safely. |
 | `docs/threat-model.md` | Threat model: assets, actors, risks in scope and accepted, trust boundaries, hard lines split into enforced and rule only. Not named SECURITY.md, which GitHub would show as the vulnerability-reporting policy. Read before security judgment calls. |
 | `docs/PRODUCT.md` | Product principles: users, problem, trade-offs, non-goals, measurable targets. Read before product judgment calls. |
